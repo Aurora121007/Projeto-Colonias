@@ -1,9 +1,10 @@
 package backend;
 
-import java.util.List;
-import java.util.ArrayList;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
+// Representa uma missão de uma colónia, com um gestor responsável e uma equipa de habitantes.
 public class Missao implements Serializable  {
 
     private static final long serialVersionUID = 1L;
@@ -16,8 +17,9 @@ public class Missao implements Serializable  {
     private List<Habitante> equipa;
     private GestorColonia gestorResponsavel;
     private Colonia colonia;
-    private String estado;
+    private String estado; // Um de três valores: "Planeada", "Em curso" ou "Concluída" (validado em setEstado).
 
+    // Toda a missão tem gestor e colónia; começa "Planeada" e com a equipa vazia.
    public Missao(String designacao, String objetivo, GestorColonia gestorResponsavel, Colonia colonia) {
 
     if (designacao == null || designacao.equals("")) {
@@ -76,7 +78,8 @@ public class Missao implements Serializable  {
     public String getEstado() {
         return estado;
     }
-
+     
+ // Altera a designação e o objetivo, validando os novos valores.
    public void setDesignacao(String designacao) {
     if (designacao == null || designacao.equals("")) {
         throw new IllegalArgumentException("A designação não pode estar vazia.");
@@ -91,9 +94,9 @@ public void setObjetivo(String objetivo) {
     this.objetivo = objetivo;
 }
 
+// Só aceita os três estados válidos; qualquer outro valor lança exceção.
 public void setEstado(String estado) {
-    if (estado == null || (!estado.equals("Planeada") &&  !estado.equals("Em curso") &&  
-!estado.equals("Concluída"))) {
+    if (estado == null || (!estado.equals("Planeada") &&  !estado.equals("Em curso") &&  !estado.equals("Concluída"))) {
         throw new IllegalArgumentException("Estado inválido.");
     }
     this.estado = estado;
@@ -102,10 +105,12 @@ public void setEstado(String estado) {
 
 //Gerir os habitantes que fazem parte da equipa de uma missão. 
 public void adicionarParticipante(Habitante habitante) {
+    // Verifica se o habitante existe.
     if (habitante == null) {
         throw new IllegalArgumentException("Habitante inválido.");
     }
 
+    // Verifica se o habitante já pertence à equipa.
     for (int i = 0; i < equipa.size(); i++) {
         if (equipa.get(i) == habitante) {
             throw new IllegalArgumentException("Habitante já pertence à equipa.");

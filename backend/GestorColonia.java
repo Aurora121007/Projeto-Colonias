@@ -17,17 +17,20 @@ public class GestorColonia extends Utilizador implements Serializable  {
         return missoesSupervisionadas;
     }
 
-public void incrementarMissoesSupervisionadas() {
-    missoesSupervisionadas++;
-}
+    // Aumenta o contador quando uma missão é atribuída ao gestor.
+    public void incrementarMissoesSupervisionadas() {
+        missoesSupervisionadas++;
+    }
 
-public void decrementarMissoesSupervisionadas() {
-    missoesSupervisionadas--;
-}
+    // Diminui o contador quando uma missão deixa de estar atribuída ao gestor.
+    public void decrementarMissoesSupervisionadas() {
+        missoesSupervisionadas--;
+    }
 
-@Override
-public String toString() {
- return super.toString() +
- " | Missões supervisionadas: " + missoesSupervisionadas;
-}
+    // Acrescenta o número de missões à informação devolvida pela classe Utilizador.
+    @Override
+    public String toString() {
+        return super.toString() +
+         " | Missões supervisionadas: " + missoesSupervisionadas;
+     }
 }

@@ -1,9 +1,8 @@
 package backend;
 
 import java.io.Serializable;
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Colonia implements Serializable {
 
@@ -70,7 +69,7 @@ public void setPlaneta(String planeta) {
     this.planeta = planeta;
 }
 
-//Adicionar ou remover um habitante de uma colónia específica. 
+// Adiciona um habitante à colónia, impedindo que seja adicionado duas vezes. 
    public void adicionarHabitante(Habitante habitante) {
     if (habitante == null) {
         throw new IllegalArgumentException("Habitante inválido.");
@@ -80,7 +79,8 @@ public void setPlaneta(String planeta) {
 //== habitante verifica se é o mesmo objeto que estamos a tentar adicionar.
 //Se já existir, é lançada uma exceção e o habitante não é adicionado.
 
-    for (int i = 0; i < habitantes.size(); i++) {  //verifica se i ainda é inferior ao número de habitantes na lista. 
+// Percorre a lista para verificar se o mesmo objeto já existe.
+    for (int i = 0; i < habitantes.size(); i++) {  //verifica se i ainda é inferior ao número de habitantes na lista - se sim, continua a verificar os habitantes da lista.
         if (habitantes.get(i) == habitante) {
             throw new IllegalArgumentException("Habitante já pertence à colónia.");
         }
@@ -94,6 +94,7 @@ public void setPlaneta(String planeta) {
         habitantes.remove(habitante);
     }
 
+// Chamados pelo Sistema quando uma missão passa a concluída ou deixa de o estar - atualizam o contador de missões concluídas da colónia
 public void incrementarMissoesConcluidas() {
     missoesConcluidas++;
 }
@@ -106,7 +107,8 @@ public void decrementarMissoesConcluidas() {
 public boolean temHabitante(int idHabitante) {
 
     for (int i = 0; i < habitantes.size(); i++) {
-
+ 
+        // Verifica se o ID do habitante na posição i corresponde ao ID procurado.
         if (habitantes.get(i).getId() == idHabitante) {
             return true;
         }

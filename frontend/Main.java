@@ -1,7 +1,7 @@
 package frontend;
 
-import backend.Sistema;
 import backend.PersistenciaFicheiro;
+import backend.Sistema;
 import java.io.File;
 import java.io.IOException;
 
@@ -14,9 +14,10 @@ public class Main {
         }
 
         Sistema sistema;
+        // Tenta carregar o estado do sistema a partir do ficheiro especificado, tratando exceções e informando o utilizador sobre problemas de leitura ou formato.
         try {
-            boolean ficheiroExiste = new File(caminho).exists();
-            boolean copiaExiste = new File(caminho + ".bak").exists();
+            boolean ficheiroExiste = new File(caminho).exists();  
+            boolean copiaExiste = new File(caminho + ".bak").exists(); // Verifica se o ficheiro principal ou a cópia de segurança existem antes de tentar carregar os dados.
             sistema = PersistenciaFicheiro.carregar(caminho);
             if (ficheiroExiste) {
                 System.out.println("Dados carregados.");

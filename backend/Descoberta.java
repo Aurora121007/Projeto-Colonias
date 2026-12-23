@@ -15,8 +15,8 @@ public class Descoberta implements Serializable  {
     private String data;
     private String descricao;
 
-    public Descoberta(Missao missaoAssociada, Habitante habitanteResponsavel,
-                  String tipo, String data, String descricao) {
+    // Construtor que valida os dados e associa a descoberta a uma missão e a um habitante.
+    public Descoberta(Missao missaoAssociada, Habitante habitanteResponsavel, String tipo, String data, String descricao) {
 
     if (missaoAssociada == null) {
         throw new IllegalArgumentException("A missão é obrigatória.");

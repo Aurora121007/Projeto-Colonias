@@ -49,6 +49,7 @@ public class MenuAutenticacao {
         }
     }
 
+    // Método privado para criar o primeiro administrador do sistema, solicitando ao utilizador o nome, email e palavra-passe, e tratando exceções caso os dados sejam inválidos.
     private void criarAdministradorInicial() {
         String nome = entrada.lerTexto("Nome: ");
         String email = entrada.lerTexto("Email: ");
@@ -57,6 +58,8 @@ public class MenuAutenticacao {
             entrada.resultado(sistema.criarAdministradorInicial(new Administrador(nome, email, password)));
         } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
     }
+
+    // Método privado para autenticar um utilizador, solicitando email e palavra-passe, e iniciando o menu correspondente ao tipo de utilizador autenticado.
     private void entrar() {
         String email = entrada.lerTexto("Email: ");
         String password = entrada.lerTexto("Palavra-passe: ");

@@ -1,12 +1,13 @@
 package backend;
 
-
+// Abstrata: só se criam Cientistas, Engenheiros ou Exploradores, nunca um habitante genérico.
 public abstract class Habitante extends Utilizador {
 
     private static final long serialVersionUID = 1L;
 
   private final String profissao;
 
+  // A profissão é indicada por cada subclasse (ex.: "Cientista") e não pode mudar.
    public Habitante(String nome, String email, String password, String profissao) {
     super(nome, email, password);
 

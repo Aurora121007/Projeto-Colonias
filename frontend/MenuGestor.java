@@ -82,6 +82,8 @@ public class MenuGestor {
             } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
         }
     }
+
+    // Método privado para escolher uma missão do gestor, solicitando o ID da missão e verificando se pertence ao gestor autenticado.
     private Missao escolherMissao() {
         Missao m = sistema.procurarMissao(entrada.lerId("ID da missão: "));
         if (m == null || m.getGestorResponsavel() != gestor) {
@@ -90,6 +92,8 @@ public class MenuGestor {
         }
         return m;
     }
+
+    // Método privado para mostrar a equipa de uma missão, listando os habitantes que fazem parte da equipa.
     private void mostrarEquipa(Missao m) {
         List<Habitante> equipa = m.getEquipa();
         if (equipa.isEmpty()) System.out.println("Equipa vazia.");

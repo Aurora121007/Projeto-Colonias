@@ -7,6 +7,7 @@ public class Cientista extends Habitante {
 
     private String areaCientificaPrincipal;
 
+    // Chama o construtor de Habitante; Valida apenas o atributo próprio.
   public Cientista(String nome, String email, String password, String areaCientificaPrincipal) {
     super(nome, email, password, "Cientista");
 
